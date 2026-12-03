@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>My Student AI</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        header {
+            background: #2563eb;
+            color: white;
+            padding: 22px;
+            border-radius: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+        }
+
+        .card {
+            background: white;
+            padding: 18px;
+            margin-top: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px #00000010;
+        }
+
+        h2 {
+            font-size: 18px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .feature {
+            background: white;
+            padding: 18px 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .feature span {
+            font-size: 25px;
+        }
+
+        li {
+            padding: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Student AI</h1>
+    <p>Your Personal Student Assistant</p>
+</header>
+
+<div class="card">
+    <h2>Welcome, Student!</h2>
+    <p id="today"></p>
+    <p>Let's make today productive.</p>
+</div>
+
+<div class="card">
+    <h2>My Daily Tasks</h2>
+
+    <input
+        type="text"
+        id="taskInput"
+        placeholder="Enter your task">
+
+    <br>
+    <button onclick="addTask()">Add Task</button>
+
+    <ul id="taskList"></ul>
+</div>
+
+<div class="features">
+
+    <div class="feature">
+        <span>📚</span>
+        <h3>Study Timetable</h3>
+    </div>
+
+    <div class="feature">
+        <span>⏰</span>
+        <h3>Assignments</h3>
+    </div>
+
+    <div class="feature">
+        <span>📊</span>
+        <h3>Attendance</h3>
+    </div>
+
+    <div class="feature">
+        <span>🤖</span>
+        <h3>AI Assistant</h3>
+    </div>
+
+    <div class="feature">
+        <span>📝</span>
+        <h3>Personal Notes</h3>
+    </div>
+
+    <div class="feature">
+        <span>📈</span>
+        <h3>Daily Reports</h3>
+    </div>
+
+</div>
+
+<script>
+    document.getElementById("today").textContent =
+        "Today: " + new Date().toLocaleDateString();
+
+    function addTask() {
+
+        let input = document.getElementById("taskInput");
+        let task = input.value.trim();
+
+        if (task === "") {
+            alert("Please enter a task!");
+            return;
+        }
+
+        let li = document.createElement("li");
+        li.textContent = task;
+
+        li.onclick = function() {
+            li.style.textDecoration =
+                "line-through";
+        };
+
+        document.getElementById("taskList")
+            .appendChild(li);
+
+        input.value = "";
+    }
+</script>
+
+</body>
+</html>
